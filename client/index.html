@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collaborative Drawing Canvas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🎨 Collaborative Canvas</h1>
+            <div class="connection-status">
+                <span id="status" class="status-disconnected">Disconnected</span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Sidebar with Tools -->
+            <aside class="sidebar">
+                <div class="tool-section">
+                    <h3>Tools</h3>
+                    <div class="tool-buttons">
+                        <button id="brush-tool" class="tool-btn active" title="Brush">
+                            <span>✏️</span> Brush
+                        </button>
+                        <button id="eraser-tool" class="tool-btn" title="Eraser">
+                            <span>🧹</span> Eraser
+                        </button>
+                    </div>
+                </div>
+
+                <div class="tool-section">
+                    <h3>Color</h3>
+                    <div class="color-picker-container">
+                        <input type="color" id="color-picker" value="#000000">
+                        <div class="preset-colors">
+                            <button class="color-preset" style="background: #000000" data-color="#000000"></button>
+                            <button class="color-preset" style="background: #FF0000" data-color="#FF0000"></button>
+                            <button class="color-preset" style="background: #00FF00" data-color="#00FF00"></button>
+                            <button class="color-preset" style="background: #0000FF" data-color="#0000FF"></button>
+                            <button class="color-preset" style="background: #FFFF00" data-color="#FFFF00"></button>
+                            <button class="color-preset" style="background: #FF00FF" data-color="#FF00FF"></button>
+                            <button class="color-preset" style="background: #00FFFF" data-color="#00FFFF"></button>
+                            <button class="color-preset" style="background: #FFA500" data-color="#FFA500"></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tool-section">
+                    <h3>Brush Size</h3>
+                    <input type="range" id="brush-size" min="1" max="50" value="3">
+                    <span id="brush-size-value">3px</span>
+                </div>
+
+                <div class="tool-section">
+                    <h3>Actions</h3>
+                    <div class="action-buttons">
+                        <button id="undo-btn" class="action-btn" title="Undo (Ctrl+Z)">
+                            ↶ Undo
+                        </button>
+                        <button id="redo-btn" class="action-btn" title="Redo (Ctrl+Y)">
+                            ↷ Redo
+                        </button>
+                        <button id="clear-btn" class="action-btn danger" title="Clear Canvas">
+                            🗑️ Clear
+                        </button>
+                    </div>
+                </div>
+
+                <div class="tool-section">
+                    <h3>Online Users (<span id="user-count">0</span>)</h3>
+                    <div id="users-list" class="users-list">
+                        <!-- Users will be dynamically added here -->
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Canvas Area -->
+            <main class="canvas-container">
+                <canvas id="drawing-canvas"></canvas>
+                <!-- Cursors layer for showing other users' cursors -->
+                <div id="cursors-layer"></div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="canvas.js"></script>
+    <script src="websocket.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
